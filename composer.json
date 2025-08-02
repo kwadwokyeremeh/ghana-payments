@@ -1,0 +1,50 @@
+{
+    "name": "serenity_technologies/ghana-payments",
+    "description": "A payment gateway protocols for Ghanaian banks and payment systems",
+    "type": "library",
+    "require": {
+        "illuminate/cache": "^12.21",
+        "illuminate/http": "^12.21",
+        "illuminate/support": "^12.21",
+        "omnipay/common": "^3.4",
+        "php-http/guzzle7-adapter": "^1.1"
+    },
+    "require-dev": {
+        "barryvdh/laravel-ide-helper": "^3.6",
+        "phpunit/phpunit": "^12.3"
+    },
+    "autoload": {
+        "psr-4": {
+            "SerenityTechnologies\\GhanaPayments\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "SerenityTechnologies\\GhanaPayments\\Tests\\": "tests/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Kwadwo Kyeremeh Tuffour",
+            "email": "kyerematics@gmail.com"
+        }
+    ],
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "php-http/discovery": true
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "SerenityTechnologies\\GhanaPayments\\GhanaPaymentsServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
