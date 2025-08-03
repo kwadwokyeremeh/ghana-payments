@@ -36,15 +36,18 @@ Initialize the Gateway
 
 ```php
 use Omnipay\Omnipay;
+use SerenityTechnologies\GhanaPayments\Drivers\GTBGhana\MyGHPayCheckout\MyGHPayCheckout;
 
-$gateway = Omnipay::create('MyGHPayCheckout');
+$gateway = Omnipay::create(MyGHPayCheckout::class);
 $gateway->setUsername(config('ghana-payments.merchant_id'));
 $gateway->setPassword(config('ghana-payments.merchant_key'));
 $gateway->setTestMode(true); // For testing environment
 ```
 
 Or in Laravel, you can resolve it from the service container:
-`$gateway = app('ghana-payments');`
+```php
+$gateway = app('ghana-payments');
+````
 
 ### Create a Payment Session
 To initiate a payment, you need to create a purchase request:
