@@ -112,7 +112,44 @@ if ($response->isSuccessful()) {
     echo "Error: " . $response->getMessage();
 }
 ```
-
+You can also use the facade
+```php
+ use SerenityTechnologies\GhanaPayments\Facades\GhanaPayments;
+$response = GhanaPayments::purchase([
+    'amount' => '100.00', 
+    'transactionReference' => uniqid(), 
+    'callbackUrl' => route('payment.callback'), 
+    'returnUrl' => route('payment.return'), 
+    'description' => 'Order #12345', // Optional description
+    'title' => 'Store Purchase', // Optional title
+    'paymentItems' => [ // Optional itemized list
+        [
+            'name' => 'Product 1',
+            'description' => 'Product 1 description',
+            'amount' => '50.00',
+            'quantity' => 1
+        ],
+        [
+            'name' => 'Product 2',
+            'description' => 'Product 2 description',
+            'amount' => '50.00',
+            'quantity' => 1
+        ]
+    ]
+    ])->send();
+    
+    if ($response->isSuccessful()) {
+    // Payment session created successfully
+    echo "Transaction ID: " . $response->getTransactionReference() . "\n";
+} elseif ($response->isRedirect()) {
+    // Redirect to offsite payment gateway
+    $response->redirect();
+} else {
+    // Payment failed
+    echo "Error: " . $response->getMessage();
+}
+```
+    
 ### Handle Callbacks
 MyGHPay will send callbacks to your callbackUrl to notify you of payment status changes. You can handle these in your callback controller:
 
@@ -424,6 +461,39 @@ To add a new payment driver to this package, follow these steps:
    GHANA_PAY_DRIVER=your_driver
    ````
    
+### Using the Facade
+
+This package includes a Laravel facade for easier access to the payment gateway. You can use the facade in two ways:
+
+1. **Automatic Aliasing** (Laravel 5.5+):
+   The package automatically registers the facade alias, so you can use it directly:
+
+   ```php
+         use SerenityTechnologies\GhanaPayments\Facades\GhanaPayments;
+         // Create a payment 
+         $response = GhanaPayments::purchase([ 
+            'amount' => '50.00', 
+            'transactionReference' => uniqid(), 
+            'callbackUrl' => route('payment.callback'), 
+            'returnUrl' => route('payment.return'), 
+            ])->send();
+         // Check payment status 
+         $response = GhanaPayments::completePurchase([ 'sessionCode' => $sessionCode, ])->send();
+         // Handle notifications 
+         $notification = GhanaPayments::acceptNotification();
+      
+      ```
+
+2. **Manual Aliasing**:
+   
+  ```php
+  'aliases' => [ // ... other aliases
+  'GhanaPayments' => SerenityTechnologies\GhanaPayments\Facades\GhanaPayments::class, 
+  ];
+  ```
+   If you prefer to manually register the facade alias, add it to the `aliases` array in your `config/app.php`:
+   
+The facade provides access to all methods available on the payment gateway, making it easy to process payments:
 
 
 ### Security

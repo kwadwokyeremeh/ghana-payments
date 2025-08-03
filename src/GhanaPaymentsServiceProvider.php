@@ -35,5 +35,13 @@ class GhanaPaymentsServiceProvider extends ServiceProvider
         $this->publishes([
             __DIR__ . '/../config/ghana-payments.php' => config_path('ghana-payments.php'),
         ], 'config');
+
+        // Register the facade alias
+//        if ($this->app->runningInConsole() === false) {
+//            $this->app->booting(function () {
+//                $loader = \Illuminate\Foundation\AliasLoader::getInstance();
+//                $loader->alias('GhanaPayments', \SerenityTechnologies\GhanaPayments\Facades\GhanaPayments::class);
+//            });
+//        }
     }
 }
