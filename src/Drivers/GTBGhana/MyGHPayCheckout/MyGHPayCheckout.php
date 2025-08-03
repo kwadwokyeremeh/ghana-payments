@@ -2,7 +2,7 @@
 
 namespace SerenityTechnologies\GhanaPayments\Drivers\GTBGhana\MyGHPayCheckout;
 
-use Omnipay\Common\AbstractGateway;
+use SerenityTechnologies\GhanaPayments\Drivers\AbstractDriver;
 use SerenityTechnologies\GhanaPayments\Drivers\GTBGhana\MyGHPayCheckout\Messages\CompletePurchaseRequest;
 use SerenityTechnologies\GhanaPayments\Drivers\GTBGhana\MyGHPayCheckout\Messages\MyGHPayNotification;
 use SerenityTechnologies\GhanaPayments\Drivers\GTBGhana\MyGHPayCheckout\Messages\PurchaseRequest;
@@ -21,7 +21,7 @@ use SerenityTechnologies\GhanaPayments\Drivers\GTBGhana\MyGHPayCheckout\Messages
  * @method \Omnipay\Common\Message\RequestInterface updateCard(array $options = array())
  * @method \Omnipay\Common\Message\RequestInterface deleteCard(array $options = array())
  */
-class MyGHPayCheckout extends AbstractGateway
+class MyGHPayCheckout extends AbstractDriver
 {
     /**
      * @inheritDoc
@@ -45,6 +45,25 @@ class MyGHPayCheckout extends AbstractGateway
         ];
     }
 
+    /**
+     * Set driver configuration
+     *
+     * @param array $config
+     * @return void
+     */
+    public function setConfig(array $config): void
+    {
+        parent::setConfig($config);
+
+        // Set MyGHPay specific parameters
+        if (isset($config['merchant_id'])) {
+            $this->setUsername($config['merchant_id']);
+        }
+
+        if (isset($config['merchant_key'])) {
+            $this->setPassword($config['merchant_key']);
+        }
+    }
     /**
      * Get the username
      *
@@ -131,19 +150,4 @@ class MyGHPayCheckout extends AbstractGateway
 
         throw new \BadMethodCallException("Method [$name] is not supported by this gateway.");
     }
-    // public function __call(string $name, array $arguments)
-    // {
-        // TODO: Implement @method \Omnipay\Common\Message\NotificationInterface acceptNotification(array $options = array())
-        // TODO: Implement @method \Omnipay\Common\Message\RequestInterface authorize(array $options = array())
-        // TODO: Implement @method \Omnipay\Common\Message\RequestInterface completeAuthorize(array $options = array())
-        // TODO: Implement @method \Omnipay\Common\Message\RequestInterface capture(array $options = array())
-        // TODO: Implement @method \Omnipay\Common\Message\RequestInterface purchase(array $options = array())
-        // TODO: Implement @method \Omnipay\Common\Message\RequestInterface completePurchase(array $options = array())
-        // TODO: Implement @method \Omnipay\Common\Message\RequestInterface refund(array $options = array())
-        // TODO: Implement @method \Omnipay\Common\Message\RequestInterface fetchTransaction(array $options = [])
-        // TODO: Implement @method \Omnipay\Common\Message\RequestInterface void(array $options = array())
-        // TODO: Implement @method \Omnipay\Common\Message\RequestInterface createCard(array $options = array())
-        // TODO: Implement @method \Omnipay\Common\Message\RequestInterface updateCard(array $options = array())
-        // TODO: Implement @method \Omnipay\Common\Message\RequestInterface deleteCard(array $options = array())
-    // }
 }

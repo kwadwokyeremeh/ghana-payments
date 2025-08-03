@@ -11,11 +11,21 @@ class GhanaPaymentsServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->singleton('ghana-payments', function ($app) {
-            $gateway = Omnipay::create(MyGHPayCheckout::class);
+            $driver = config('ghana-payments.default', 'myghpay');
+            $config = config('ghana-payments.drivers.' . $driver, []);
 
-            $gateway->setUsername(config('ghana-payments.merchant_id'));
-            $gateway->setPassword(config('ghana-payments.merchant_key'));
+            $gateway = match($driver) {
+                'myghpay' => Omnipay::create(MyGHPayCheckout::class),
+                default => Omnipay::create(MyGHPayCheckout::class), // fallback to default
+            };
 
+            // Apply configuration to the gateway
+            if ($gateway instanceof \SerenityTechnologies\GhanaPayments\Drivers\DriverInterface) {
+                $gateway->setConfig($config);
+            } else if ($driver === 'myghpay') {
+                $gateway->setUsername($config['merchant_id'] ?? config('ghana-payments.merchant_id'));
+                $gateway->setPassword($config['merchant_key'] ?? config('ghana-payments.merchant_key'));
+            }
             return $gateway;
         });
     }
