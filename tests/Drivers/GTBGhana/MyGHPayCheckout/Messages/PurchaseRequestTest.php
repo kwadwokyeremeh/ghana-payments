@@ -2,10 +2,9 @@
 
 namespace SerenityTechnologies\GhanaPayments\Tests\Drivers\GTBGhana\MyGHPayCheckout\Messages;
 
+use Omnipay\Common\Http\ClientInterface;
 use PHPUnit\Framework\TestCase;
 use SerenityTechnologies\GhanaPayments\Drivers\GTBGhana\MyGHPayCheckout\Messages\PurchaseRequest;
-use SerenityTechnologies\GhanaPayments\Drivers\GTBGhana\MyGHPayCheckout\Messages\PurchaseResponse;
-use Omnipay\Common\Http\ClientInterface;
 use Symfony\Component\HttpFoundation\Request as HttpRequest;
 
 

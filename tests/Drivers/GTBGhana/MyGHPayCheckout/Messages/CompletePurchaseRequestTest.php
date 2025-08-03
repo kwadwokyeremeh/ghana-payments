@@ -3,9 +3,10 @@
 namespace SerenityTechnologies\GhanaPayments\Tests\Drivers\GTBGhana\MyGHPayCheckout\Messages;
 
 use Omnipay\Common\Exception\InvalidRequestException;
+use Omnipay\Common\Http\ClientInterface;
+use PHPUnit\Framework\MockObject\Exception;
 use PHPUnit\Framework\TestCase;
 use SerenityTechnologies\GhanaPayments\Drivers\GTBGhana\MyGHPayCheckout\Messages\CompletePurchaseRequest;
-use Omnipay\Common\Http\ClientInterface;
 use Symfony\Component\HttpFoundation\Request as HttpRequest;
 
 
@@ -14,6 +15,9 @@ class CompletePurchaseRequestTest extends TestCase
     protected ClientInterface|\PHPUnit\Framework\MockObject\MockObject $httpClient;
     protected HttpRequest|\PHPUnit\Framework\MockObject\MockObject $httpRequest;
 
+    /**
+     * @throws Exception
+     */
     protected function setUp(): void
     {
         $this->httpClient = $this->createMock(ClientInterface::class);

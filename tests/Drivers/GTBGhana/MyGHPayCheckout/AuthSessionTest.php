@@ -2,11 +2,12 @@
 
 namespace SerenityTechnologies\GhanaPayments\Tests\Drivers\GTBGhana\MyGHPayCheckout;
 
+use Illuminate\Support\Facades\Cache;
+use Omnipay\Common\Http\ClientInterface;
+use PHPUnit\Framework\MockObject\Exception;
 use PHPUnit\Framework\TestCase;
 use SerenityTechnologies\GhanaPayments\Drivers\GTBGhana\MyGHPayCheckout\AuthSession;
-use Omnipay\Common\Http\ClientInterface;
 use Symfony\Component\HttpFoundation\Request as HttpRequest;
-use Illuminate\Support\Facades\Cache;
 
 
 class AuthSessionTest extends TestCase
@@ -17,6 +18,9 @@ class AuthSessionTest extends TestCase
     protected string $password;
     protected string $endpoint;
 
+    /**
+     * @throws Exception
+     */
     protected function setUp(): void
     {
         $this->httpClient = $this->createMock(ClientInterface::class);

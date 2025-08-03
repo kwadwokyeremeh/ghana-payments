@@ -2,14 +2,17 @@
 
 namespace SerenityTechnologies\GhanaPayments\Tests\Drivers\GTBGhana\MyGHPayCheckout\Messages;
 
+use PHPUnit\Framework\MockObject\Exception;
 use PHPUnit\Framework\TestCase;
 use SerenityTechnologies\GhanaPayments\Drivers\GTBGhana\MyGHPayCheckout\Messages\CompletePurchaseRequest;
 use SerenityTechnologies\GhanaPayments\Drivers\GTBGhana\MyGHPayCheckout\Messages\CompletePurchaseResponse;
-use SerenityTechnologies\GhanaPayments\Enums\TransactionStatus;
 
 
 class CompletePurchaseResponseTest extends TestCase
 {
+    /**
+     * @throws Exception
+     */
     public function testIsSuccessfulReturnsTrueForCompletedStatus()
     {
         $request = $this->createMock(CompletePurchaseRequest::class);
