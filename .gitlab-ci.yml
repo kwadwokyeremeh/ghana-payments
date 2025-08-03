@@ -8,6 +8,7 @@
 stages:
 - test
 - secret-detection
+- deploy
 sast:
   stage: test
 include:
@@ -17,3 +18,9 @@ variables:
   SECRET_DETECTION_ENABLED: 'true'
 secret_detection:
   stage: secret-detection
+deploy_composer:
+  only:
+    - tags
+  stage: deploy
+  script:
+    - curl -sS --show-error --fail --data tag=${CI_COMMIT_TAG} "https://__token__:${Composer_Registry_Deploy_Token}@gitlab.com/api/v4/projects/${CI_PROJECT_ID}/packages/composer"
