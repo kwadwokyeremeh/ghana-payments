@@ -37,11 +37,11 @@ class GhanaPaymentsServiceProvider extends ServiceProvider
         ], 'config');
 
         // Register the facade alias
-//        if ($this->app->runningInConsole() === false) {
-//            $this->app->booting(function () {
-//                $loader = \Illuminate\Foundation\AliasLoader::getInstance();
-//                $loader->alias('GhanaPayments', \SerenityTechnologies\GhanaPayments\Facades\GhanaPayments::class);
-//            });
-//        }
+        if ($this->app->runningInConsole() === false) {
+            $this->app->booting(function () {
+                $loader = \Illuminate\Foundation\AliasLoader::getInstance();
+                $loader->alias('GhanaPayments', \SerenityTechnologies\GhanaPayments\Facades\GhanaPayments::class);
+            });
+        }
     }
 }

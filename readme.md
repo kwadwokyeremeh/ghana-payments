@@ -33,21 +33,21 @@ GHANA_PAY_CALLBACK_URL=https://your-merchant-url.com/callback
 You can also configure multiple drivers by modifying the `config/ghana-payments.php` file:
 
 ```php 
-'default' => env('GHANA_PAY_DRIVER', 'myghpay'),
-'drivers' => [ 'myghpay' => [ 
-                    'merchant_id' => env('GHANA_PAY_MERCHANT_ID'), 
-                    'merchant_key' => env('GHANA_PAY_MERCHANT_KEY'), 
-                    'merchant_secret' => env('GHANA_PAY_MERCHANT_SECRET'), 
-                    'merchant_url' => env('GHANA_PAY_MERCHANT_URL'), 
-                    'merchant_callback_url' => env('GHANA_PAY_CALLBACK_URL'), 
-                    'test_mode' => env('GHANA_PAY_TEST_MODE', false), 
-                ],
-                'other_driver' => [
-                    'api_key' => env('OTHER_DRIVER_API_KEY'),
-                    'secret' => env('OTHER_DRIVER_SECRET'),
-                    'test_mode' => env('OTHER_DRIVER_TEST_MODE', false),
-                ],
-],
+   'default' => env('GHANA_PAY_DRIVER', 'myghpay'),
+   'drivers' => [ 'myghpay' => [ 
+                       'merchant_id' => env('GHANA_PAY_MERCHANT_ID'), 
+                       'merchant_key' => env('GHANA_PAY_MERCHANT_KEY'), 
+                       'merchant_secret' => env('GHANA_PAY_MERCHANT_SECRET'), 
+                       'merchant_url' => env('GHANA_PAY_MERCHANT_URL'), 
+                       'merchant_callback_url' => env('GHANA_PAY_CALLBACK_URL'), 
+                       'test_mode' => env('GHANA_PAY_TEST_MODE', false), 
+                   ],
+                   'other_driver' => [
+                       'api_key' => env('OTHER_DRIVER_API_KEY'),
+                       'secret' => env('OTHER_DRIVER_SECRET'),
+                       'test_mode' => env('OTHER_DRIVER_TEST_MODE', false),
+                   ],
+   ],
 ```
 To switch between drivers, simply change the `GHANA_PAY_DRIVER` environment variable:
 
