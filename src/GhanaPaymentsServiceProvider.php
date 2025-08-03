@@ -2,11 +2,10 @@
 
 namespace SerenityTechnologies\GhanaPayments;
 
-use Illuminate\Contracts\Support\DeferrableProvider;
 use Illuminate\Support\ServiceProvider;
 use Omnipay\Omnipay;
 
-class GhanaPaymentsServiceProvider extends ServiceProvider implements DeferrableProvider
+class GhanaPaymentsServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
