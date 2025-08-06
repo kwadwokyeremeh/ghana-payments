@@ -5,6 +5,7 @@ namespace SerenityTechnologies\GhanaPayments\Drivers\GTBGhana\MyGHPayCheckout\Me
 use Omnipay\Common\Message\AbstractRequest;
 use Omnipay\Common\Message\NotificationInterface;
 use SerenityTechnologies\GhanaPayments\enums\NotificationStatus;
+use SerenityTechnologies\GhanaPayments\enums\TransactionStatus;
 use Symfony\Component\HttpFoundation\Request as HttpRequest;
 
 
@@ -77,24 +78,13 @@ class MyGHPayNotification extends AbstractRequest implements NotificationInterfa
      *
      * @return string|null Transaction status, one of {@link NotificationInterface::STATUS_COMPLETED},
      * {@link NotificationInterface::STATUS_PENDING}, or {@link NotificationInterface::STATUS_FAILED}.
+     * @throws \Exception
      */
-    public function getTransactionStatus()
+    public function getTransactionStatus(): ?string
     {
         if (isset($this->data['status'])) {
-            $status = NotificationStatus::tryFrom($this->data['status']);
-            if ($status) {
-                switch ($status) {
-                    case NotificationStatus::COMPLETED:
-                        return NotificationInterface::STATUS_COMPLETED;
-                    case NotificationStatus::PENDING:
-                        return NotificationInterface::STATUS_PENDING;
-                    case NotificationStatus::FAILED:
-                    case NotificationStatus::EXPIRED:
-                        return NotificationInterface::STATUS_FAILED;
-                }
-            }
+            return TransactionStatus::get($this->data['status']);
         }
-
         return null;
     }
 
