@@ -119,4 +119,19 @@ class PurchaseResponse extends AbstractResponse implements RedirectResponseInter
 
         return null;
     }
+
+
+    /**
+     * Get the transaction status
+     *
+     * @return string|null
+     */
+    public function getStatus(): ?string
+    {
+        if (isset($this->data['status'])) {
+            return $this->data['status'];
+        }
+
+        return null;
+    }
 }
