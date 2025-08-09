@@ -1,4 +1,6 @@
 # MyGHPay Checkout Omnipay Implementation
+![myghpay.8f06666f.png](myghpay.8f06666f.png)
+
 This package provides an Omnipay implementation for the MyGHPay Checkout payment gateway, allowing you to integrate Ghanaian payment methods into your Laravel application.
 
 ### Features
@@ -7,7 +9,6 @@ This package provides an Omnipay implementation for the MyGHPay Checkout payment
 3. **Payment Status Checking**: Check the status of payment sessions at any time.
 4. **Callback Handling**: Process real-time payment status updates from MyGHPay.
 5. **Environment Support**: Works with both test and live environments.
-
 
 ### Installation
 Install the package via Composer:
