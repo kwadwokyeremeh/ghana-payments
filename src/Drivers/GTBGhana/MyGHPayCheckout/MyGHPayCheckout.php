@@ -107,20 +107,6 @@ class MyGHPayCheckout extends AbstractDriver
     }
 
     /**
-     * Get all parameters as an array, excluding sensitive data
-     *
-     * @return array
-     */
-    public function getParameters(): array
-    {
-        $parameters = parent::getParameters();
-
-        // Remove sensitive data
-        unset($parameters['password']);
-
-        return $parameters;
-    }
-    /**
      * Purchase a payment
      *
      * @param array $options
