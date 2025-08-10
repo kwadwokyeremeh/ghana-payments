@@ -2,16 +2,15 @@
 
 namespace SerenityTechnologies\GhanaPayments\Drivers\GTBGhana\MyGHPayCheckout\Messages;
 
-use Omnipay\Common\Message\AbstractRequest;
 use Omnipay\Common\Message\NotificationInterface;
-use SerenityTechnologies\GhanaPayments\enums\NotificationStatus;
 use SerenityTechnologies\GhanaPayments\enums\TransactionStatus;
-use Symfony\Component\HttpFoundation\Request as HttpRequest;
+use Illuminate\Http\Request as HttpRequest;
 
 
-class MyGHPayNotification extends AbstractRequest implements NotificationInterface
+class MyGHPayNotification implements NotificationInterface
 {
     protected mixed $data;
+    protected HttpRequest $httpRequest;
 
     /**
      * Constructor
@@ -20,7 +19,6 @@ class MyGHPayNotification extends AbstractRequest implements NotificationInterfa
     {
         $this->httpRequest = $request ?: HttpRequest::createFromGlobals();
         $this->data = json_decode($this->httpRequest->getContent(), true);
-        parent::__construct($this->httpRequest, $request);
     }
 
     /**
