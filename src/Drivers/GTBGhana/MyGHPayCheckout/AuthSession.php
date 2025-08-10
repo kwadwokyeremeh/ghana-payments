@@ -84,7 +84,7 @@ class AuthSession
 
         if ($cachedData && isset($cachedData['token']) && isset($cachedData['expires_at'])) {
             // Check if token is still valid (with 5 min buffer)
-            if ($cachedData['expires_at'] > (time() + 300)) {
+            if ($cachedData['expires_at'] > (time())) {
                 return $cachedData['token'];
             }
         }
