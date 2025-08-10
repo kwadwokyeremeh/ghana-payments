@@ -361,16 +361,20 @@ To add a new payment driver to this package, follow these steps:
    namespace YourNamespace\YourDriver\Messages; 
    use Omnipay\Common\Message\AbstractRequest; 
    use Omnipay\Common\Message\NotificationInterface; 
-   use Symfony\Component\HttpFoundation\Request as HttpRequest; 
+   use Illuminate\Http\Request as HttpRequest; 
    
-   class YourDriverNotification extends AbstractRequest implements NotificationInterface { 
-   protected $data; 
-   
-   public function __construct(HttpRequest $request = null) { 
-        $this->httpRequest = $request ?: HttpRequest::createFromGlobals(); 
-        $this->data = json_decode($this->httpRequest->getContent(), true); 
-        parent::__construct($this->httpRequest, $request); 
-   } 
+   class YourDriverNotification implements NotificationInterface { 
+   protected mixed $data;
+    protected HttpRequest $httpRequest;
+
+    /**
+     * Constructor
+     */
+    public function __construct(HttpRequest $request = null)
+    {
+        $this->httpRequest = $request ?: HttpRequest::createFromGlobals();
+        $this->data = json_decode($this->httpRequest->getContent(), true);
+    }
    
    public function getData(): mixed 
    { 
