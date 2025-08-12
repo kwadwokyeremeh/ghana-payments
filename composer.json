@@ -11,7 +11,7 @@
         "myghpay",
         "omnipay"
     ],
-    "license": "GNU AFFERO GENERAL PUBLIC LICENSE",
+    "license": "AGPL-3.0-or-later",
     "require": {
         "illuminate/cache": "^12.21",
         "illuminate/http": "^12.21",
