@@ -2,6 +2,16 @@
     "name": "serenity_technologies/ghana-payments",
     "description": "A payment gateway protocols for Ghanaian banks and payment systems",
     "type": "library",
+    "keywords": [
+        "laravel",
+        "ghana",
+        "payment",
+        "gtb",
+        "gt-bank",
+        "myghpay",
+        "omnipay"
+    ],
+    "license": "GNU AFFERO GENERAL PUBLIC LICENSE",
     "require": {
         "illuminate/cache": "^12.21",
         "illuminate/http": "^12.21",
